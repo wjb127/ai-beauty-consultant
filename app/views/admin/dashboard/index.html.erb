@@ -1,0 +1,222 @@
+<!-- 관리자 대시보드 헤더 -->
+<div class="bg-white shadow-sm border-b">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">관리자 대시보드</h1>
+        <p class="text-gray-600">ClearBeauty AI 서비스 현황</p>
+      </div>
+      
+      <div class="flex space-x-3">
+        <%= link_to admin_dashboard_index_path(format: :csv), 
+                   class: "btn-secondary" do %>
+          📊 CSV 다운로드
+        <% end %>
+        <%= link_to root_path, class: "btn-primary" do %>
+          🏠 메인으로
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 통계 카드 -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <!-- 총 사전예약 -->
+    <div class="card">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center">
+            <span class="text-2xl">📧</span>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">총 사전예약</p>
+          <p class="text-2xl font-bold text-gray-900"><%= @stats[:total_signups] %></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 마케팅 동의 -->
+    <div class="card">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+            <span class="text-2xl">📢</span>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">마케팅 동의</p>
+          <p class="text-2xl font-bold text-gray-900"><%= @stats[:marketing_consent] %></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 채팅 세션 -->
+    <div class="card">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+            <span class="text-2xl">💬</span>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">채팅 세션</p>
+          <p class="text-2xl font-bold text-gray-900"><%= @stats[:total_chat_sessions] %></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 총 메시지 -->
+    <div class="card">
+      <div class="flex items-center">
+        <div class="flex-shrink-0">
+          <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+            <span class="text-2xl">💭</span>
+          </div>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">총 메시지</p>
+          <p class="text-2xl font-bold text-gray-900"><%= @stats[:total_messages] %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 최근 사전예약 목록 -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="card">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-lg font-semibold text-gray-900">최근 사전예약</h2>
+        <span class="text-sm text-gray-500">최근 10건</span>
+      </div>
+      
+      <div class="space-y-4">
+        <% if @recent_signups.any? %>
+          <% @recent_signups.each do |signup| %>
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div>
+                <p class="font-medium text-gray-900"><%= signup.email %></p>
+                <p class="text-sm text-gray-500">
+                  <%= signup.created_at.strftime("%Y-%m-%d %H:%M") %>
+                </p>
+              </div>
+              <div class="flex space-x-2">
+                <% if signup.privacy_consent %>
+                  <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    개인정보 동의
+                  </span>
+                <% end %>
+                <% if signup.marketing_consent %>
+                  <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    마케팅 동의
+                  </span>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="text-center py-8">
+            <span class="text-4xl mb-4 block">📭</span>
+            <p class="text-gray-500">아직 사전예약이 없습니다.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- 채팅 사용 현황 -->
+    <div class="card">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-lg font-semibold text-gray-900">채팅 사용 현황</h2>
+        <span class="text-sm text-gray-500">실시간</span>
+      </div>
+      
+      <div class="space-y-4">
+        <div class="flex items-center justify-between p-4 bg-teal-50 rounded-lg">
+          <div>
+            <p class="font-medium text-gray-900">평균 세션당 메시지</p>
+            <p class="text-sm text-gray-500">사용자 참여도</p>
+          </div>
+          <div class="text-right">
+            <p class="text-2xl font-bold text-teal-600">
+              <%= @stats[:total_chat_sessions] > 0 ? (@stats[:total_messages].to_f / @stats[:total_chat_sessions]).round(1) : 0 %>
+            </p>
+            <p class="text-sm text-gray-500">개</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center justify-between p-4 bg-blue-50 rounded-lg">
+          <div>
+            <p class="font-medium text-gray-900">활성 세션</p>
+            <p class="text-sm text-gray-500">최근 24시간</p>
+          </div>
+          <div class="text-right">
+            <p class="text-2xl font-bold text-blue-600">
+              <%= ChatMessage.where(created_at: 24.hours.ago..Time.current).select(:session_id).distinct.count %>
+            </p>
+            <p class="text-sm text-gray-500">세션</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+          <div>
+            <p class="font-medium text-gray-900">변환율</p>
+            <p class="text-sm text-gray-500">채팅 → 사전예약</p>
+          </div>
+          <div class="text-right">
+            <p class="text-2xl font-bold text-green-600">
+              <%= @stats[:total_chat_sessions] > 0 ? ((@stats[:total_signups].to_f / @stats[:total_chat_sessions]) * 100).round(1) : 0 %>%
+            </p>
+            <p class="text-sm text-gray-500">전환</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 시간대별 활동 -->
+  <div class="mt-8">
+    <div class="card">
+      <h2 class="text-lg font-semibold text-gray-900 mb-6">서비스 활동 요약</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center">
+          <div class="text-3xl mb-2">📈</div>
+          <h3 class="font-medium text-gray-900">성장률</h3>
+          <p class="text-sm text-gray-500 mt-1">
+            지난 7일 대비 사전예약 증가율
+          </p>
+          <p class="text-2xl font-bold text-teal-600 mt-2">
+            <% last_week = EarlyAccess.where(created_at: 14.days.ago..7.days.ago).count %>
+            <% this_week = EarlyAccess.where(created_at: 7.days.ago..Time.current).count %>
+            <% growth = last_week > 0 ? ((this_week - last_week).to_f / last_week * 100).round(1) : 0 %>
+            <%= growth > 0 ? "+#{growth}" : growth %>%
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="text-3xl mb-2">⏱️</div>
+          <h3 class="font-medium text-gray-900">평균 응답 시간</h3>
+          <p class="text-sm text-gray-500 mt-1">
+            AI 응답 평균 소요 시간
+          </p>
+          <p class="text-2xl font-bold text-blue-600 mt-2">
+            ~3초
+          </p>
+        </div>
+        
+        <div class="text-center">
+          <div class="text-3xl mb-2">😊</div>
+          <h3 class="font-medium text-gray-900">만족도</h3>
+          <p class="text-sm text-gray-500 mt-1">
+            세션 완료율 기준
+          </p>
+          <p class="text-2xl font-bold text-green-600 mt-2">
+            <%= @stats[:total_chat_sessions] > 0 ? ((ChatMessage.where(role: 'user').select(:session_id).distinct.count.to_f / @stats[:total_chat_sessions]) * 100).round(1) : 0 %>%
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

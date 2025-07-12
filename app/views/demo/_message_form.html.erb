@@ -1,0 +1,24 @@
+<%= form_with url: demo_index_path, method: :post, local: false, 
+              data: { controller: "chat", action: "submit->chat#sendMessage" } do |form| %>
+  <div class="flex space-x-3">
+    <%= form.text_area :message, 
+                      class: "flex-1 resize-none border border-gray-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-teal-500 focus:border-transparent",
+                      placeholder: "궁금한 점을 자유롭게 물어보세요...",
+                      rows: 2,
+                      data: { 
+                        chat_target: "messageInput",
+                        action: "keydown->chat#handleKeydown"
+                      } %>
+    
+    <%= form.submit "전송", 
+                   class: "btn-primary px-6 py-3 whitespace-nowrap",
+                   data: { 
+                     chat_target: "submitButton",
+                     disable_with: "전송 중..."
+                   } %>
+  </div>
+  
+  <div class="mt-2 text-xs text-gray-500">
+    Shift + Enter로 줄바꿈, Enter로 전송
+  </div>
+<% end %> 

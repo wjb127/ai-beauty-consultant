@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Tailwind CSS v4 색상 정의 */
+@theme {
+  --color-mint-50: #f0fdfa;
+  --color-mint-100: #ccfbf1;
+  --color-mint-200: #99f6e4;
+  --color-mint-300: #5eead4;
+  --color-mint-400: #2dd4bf;
+  --color-mint-500: #14b8a6;
+  --color-mint-600: #0d9488;
+  --color-mint-700: #0f766e;
+  --color-mint-800: #115e59;
+  --color-mint-900: #134e4a;
+}
+
+/* 폰트 설정 */
+.font-noto {
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 커스텀 컴포넌트 */
+.btn-primary {
+  @apply bg-gradient-to-r from-teal-500 to-teal-600 text-white px-6 py-3 rounded-lg font-medium hover:from-teal-600 hover:to-teal-700 transition-all duration-200 shadow-lg hover:shadow-xl;
+}
+
+.btn-secondary {
+  @apply bg-white text-teal-600 border-2 border-teal-200 px-6 py-3 rounded-lg font-medium hover:bg-teal-50 hover:border-teal-300 transition-all duration-200;
+}
+
+.card {
+  @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6;
+}
+
+.input-field {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-200;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-teal-600 to-teal-700 bg-clip-text text-transparent;
+}
+
+.chat-bubble-user {
+  @apply bg-teal-500 text-white rounded-2xl rounded-br-md px-4 py-2 max-w-xs ml-auto;
+}
+
+.chat-bubble-ai {
+  @apply bg-white text-gray-800 rounded-2xl rounded-bl-md px-4 py-2 max-w-xs shadow-md;
+}
+
+.typing-indicator {
+  @apply flex space-x-1 items-center;
+}
+
+.typing-dot {
+  @apply w-2 h-2 bg-gray-400 rounded-full animate-bounce;
+}
+
+/* 애니메이션 */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 스크롤바 커스터마이징 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 반응형 텍스트 */
+.responsive-text {
+  @apply text-sm sm:text-base md:text-lg;
+}
+
+/* 그라데이션 배경 */
+.hero-gradient {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+}
+
+/* 카드 호버 효과 */
+.card-hover {
+  @apply transform hover:scale-105 transition-transform duration-300;
+}

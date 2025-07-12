@@ -1,0 +1,278 @@
+<!-- 히어로 섹션 -->
+<section class="hero-gradient py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+        상담실장 <span class="gradient-text">눈탱이는 이제 그만!</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+        AI가 알려주는 정직한 미용의료 가이드
+      </p>
+      <p class="text-lg text-gray-500 mb-12 max-w-2xl mx-auto">
+        투명한 가격 정보와 객관적인 조언으로<br>
+        현명한 미용의료 선택을 도와드립니다
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <%= link_to demo_index_path, class: "btn-primary text-lg px-8 py-4" do %>
+          🤖 AI 상담 체험하기
+        <% end %>
+        <button onclick="document.getElementById('early-access').scrollIntoView({behavior: 'smooth'})" 
+                class="btn-secondary text-lg px-8 py-4">
+          📧 사전예약 하기
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 주요 기능 섹션 -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        왜 ClearBeauty AI인가요?
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        기존 미용의료 상담의 문제점을 AI 기술로 해결합니다
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- 투명한 가격 정보 -->
+      <div class="card card-hover text-center">
+        <div class="w-16 h-16 bg-gradient-to-r from-teal-400 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-2xl">💰</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-4">투명한 가격 정보</h3>
+        <p class="text-gray-600 mb-4">
+          숨겨진 비용 없이 명확한 가격 정보를 제공합니다. 
+          시술별 평균 가격과 합리적인 가격대를 알려드려요.
+        </p>
+        <ul class="text-sm text-gray-500 text-left space-y-2">
+          <li>✓ 시술별 평균 가격 정보</li>
+          <li>✓ 지역별 가격 비교</li>
+          <li>✓ 숨겨진 비용 사전 안내</li>
+        </ul>
+      </div>
+      
+      <!-- 과잉 시술 방지 -->
+      <div class="card card-hover text-center">
+        <div class="w-16 h-16 bg-gradient-to-r from-teal-400 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-2xl">🛡️</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-4">과잉 시술 방지</h3>
+        <p class="text-gray-600 mb-4">
+          객관적인 관점에서 정말 필요한 시술만 추천합니다. 
+          불필요한 시술로부터 당신을 보호해드려요.
+        </p>
+        <ul class="text-sm text-gray-500 text-left space-y-2">
+          <li>✓ 개인 맞춤형 시술 추천</li>
+          <li>✓ 부작용 및 위험성 안내</li>
+          <li>✓ 대안 치료법 제시</li>
+        </ul>
+      </div>
+      
+      <!-- 압박 없는 상담 -->
+      <div class="card card-hover text-center">
+        <div class="w-16 h-16 bg-gradient-to-r from-teal-400 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-2xl">😌</span>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-4">압박 없는 상담</h3>
+        <p class="text-gray-600 mb-4">
+          판매 압박 없이 순수하게 정보만 제공합니다. 
+          충분히 고민하고 결정할 수 있도록 도와드려요.
+        </p>
+        <ul class="text-sm text-gray-500 text-left space-y-2">
+          <li>✓ 24시간 언제든 상담 가능</li>
+          <li>✓ 익명으로 안전한 상담</li>
+          <li>✓ 판매 압박 완전 제거</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 고객 페인포인트 섹션 -->
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        이런 고민 있으셨나요?
+      </h2>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white rounded-xl p-8 shadow-lg">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+              <span class="text-2xl">😰</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">상담실장의 압박이 부담스러워요</h3>
+            <p class="text-gray-600">
+              "오늘 결정하시면 특가로 해드릴게요!" 같은 압박 없이 
+              충분한 시간을 갖고 결정하고 싶어요.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-xl p-8 shadow-lg">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+              <span class="text-2xl">💸</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">숨겨진 비용이 걱정돼요</h3>
+            <p class="text-gray-600">
+              처음에는 저렴하다고 했는데 추가 비용이 계속 나와서 
+              예산을 훨씬 초과한 경험이 있어요.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-xl p-8 shadow-lg">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+              <span class="text-2xl">🤔</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">과연 이 시술이 필요할까요?</h3>
+            <p class="text-gray-600">
+              정말 필요한 시술인지, 아니면 과잉 진료인지 
+              객관적인 판단을 받고 싶어요.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-xl p-8 shadow-lg">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+              <span class="text-2xl">😱</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">부작용이 무서워요</h3>
+            <p class="text-gray-600">
+              시술 후 부작용이나 후회할 가능성에 대해 
+              솔직하고 자세한 정보를 알고 싶어요.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 데모 체험 CTA -->
+<section class="py-20 bg-gradient-to-r from-teal-500 to-teal-600">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+      지금 바로 AI 상담을 체험해보세요!
+    </h2>
+    <p class="text-xl text-teal-100 mb-8">
+      무료로 5회까지 체험 가능합니다
+    </p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+        <h3 class="font-semibold text-white mb-2">쌍꺼풀 수술</h3>
+        <p class="text-teal-100 text-sm">비용과 과정 상세 안내</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+        <h3 class="font-semibold text-white mb-2">보톡스 vs 필러</h3>
+        <p class="text-teal-100 text-sm">차이점과 선택 가이드</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+        <h3 class="font-semibold text-white mb-2">여드름 흉터</h3>
+        <p class="text-teal-100 text-sm">치료법별 효과와 비용</p>
+      </div>
+    </div>
+    
+    <%= link_to demo_index_path, class: "inline-block bg-white text-teal-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-50 transition-colors duration-200 shadow-lg" do %>
+      🚀 AI 상담 시작하기
+    <% end %>
+  </div>
+</section>
+
+<!-- 사전예약 폼 -->
+<section id="early-access" class="py-20 bg-white">
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        정식 서비스 사전예약
+      </h2>
+      <p class="text-lg text-gray-600">
+        더 많은 기능과 무제한 상담이 가능한 정식 서비스 출시 소식을 받아보세요
+      </p>
+    </div>
+    
+    <div class="bg-gray-50 rounded-xl p-8">
+      <div id="stats" class="mb-8">
+        <%= render 'shared/stats', stats: @stats %>
+      </div>
+      
+      <div id="early_access_form">
+        <%= render 'shared/early_access_form', early_access: @early_access %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 신뢰도 섹션 -->
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        신뢰할 수 있는 정보
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        의료진 검증을 거친 정확한 정보만 제공합니다
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl">👨‍⚕️</span>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-2">의료진 검증</h3>
+        <p class="text-sm text-gray-600">전문의가 검토한 정확한 의료 정보</p>
+      </div>
+      
+      <div class="text-center">
+        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl">📊</span>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-2">데이터 기반</h3>
+        <p class="text-sm text-gray-600">실제 시술 데이터를 바탕으로 한 조언</p>
+      </div>
+      
+      <div class="text-center">
+        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl">🔒</span>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-2">개인정보 보호</h3>
+        <p class="text-sm text-gray-600">철저한 개인정보 보호와 익명 상담</p>
+      </div>
+      
+      <div class="text-center">
+        <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-2xl">🎯</span>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-2">맞춤형 상담</h3>
+        <p class="text-sm text-gray-600">개인별 상황에 맞는 맞춤형 조언</p>
+      </div>
+    </div>
+  </div>
+</section>

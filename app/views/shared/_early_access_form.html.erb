@@ -1,0 +1,65 @@
+<!-- Rails 8의 Turbo 8을 사용한 폼 -->
+<%= form_with model: early_access, url: early_accesses_path, local: false, 
+              data: { turbo_frame: "early_access_form", controller: "form" } do |form| %>
+  
+  <div class="space-y-6">
+    <!-- 이메일 입력 -->
+    <div>
+      <%= form.label :email, "이메일 주소", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= form.email_field :email, 
+                          class: "input-field #{'border-red-300' if early_access.errors[:email].any?}", 
+                          placeholder: "your@email.com",
+                          required: true %>
+      <% if early_access.errors[:email].any? %>
+        <p class="text-red-500 text-sm mt-1">
+          <%= early_access.errors[:email].first %>
+        </p>
+      <% end %>
+    </div>
+    
+    <!-- 개인정보처리방침 동의 -->
+    <div class="flex items-start space-x-3">
+      <%= form.check_box :privacy_consent, 
+                        class: "mt-1 h-4 w-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500",
+                        required: true %>
+      <div class="text-sm">
+        <%= form.label :privacy_consent, class: "text-gray-700" do %>
+          <span class="font-medium text-red-500">*</span> 개인정보 수집 및 이용에 동의합니다
+        <% end %>
+        <p class="text-gray-500 mt-1">
+          서비스 출시 알림을 위해 이메일 주소를 수집합니다. 
+          <a href="#" class="text-teal-600 hover:text-teal-700">자세히 보기</a>
+        </p>
+      </div>
+    </div>
+    
+    <!-- 마케팅 수신 동의 (선택) -->
+    <div class="flex items-start space-x-3">
+      <%= form.check_box :marketing_consent, 
+                        class: "mt-1 h-4 w-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500" %>
+      <div class="text-sm">
+        <%= form.label :marketing_consent, class: "text-gray-700" do %>
+          마케팅 정보 수신에 동의합니다 (선택)
+        <% end %>
+        <p class="text-gray-500 mt-1">
+          미용의료 관련 유용한 정보와 할인 혜택을 받아보실 수 있습니다.
+        </p>
+      </div>
+    </div>
+    
+    <!-- 제출 버튼 -->
+    <div class="pt-4">
+      <%= form.submit "🎉 사전예약 하기", 
+                     class: "w-full btn-primary text-lg py-4",
+                     data: { disable_with: "처리 중..." } %>
+    </div>
+  </div>
+<% end %>
+
+<!-- 추가 정보 -->
+<div class="mt-6 text-center">
+  <p class="text-sm text-gray-500">
+    💌 정식 서비스 출시 시 가장 먼저 알려드립니다<br>
+    🎁 사전예약자 특별 혜택도 준비 중이에요!
+  </p>
+</div> 

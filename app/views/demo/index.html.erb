@@ -1,0 +1,110 @@
+<!-- 데모 페이지 헤더 -->
+<div class="bg-gradient-to-r from-teal-500 to-teal-600 text-white py-12">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-3xl md:text-4xl font-bold mb-4">
+      🤖 AI 미용의료 상담 데모
+    </h1>
+    <p class="text-xl text-teal-100 mb-6">
+      궁금한 것을 자유롭게 물어보세요! (무료 체험 5회 제한)
+    </p>
+    
+    <!-- 사용 횟수 표시 -->
+    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 inline-block">
+      <span class="text-sm">
+        💬 남은 체험 횟수: <span id="remaining-count" class="font-bold"><%= 5 - ChatMessage.session_message_count(@session_id) %></span>회
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- 채팅 인터페이스 -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+    
+    <!-- 빠른 질문 버튼들 -->
+    <div class="bg-gray-50 p-6 border-b">
+      <h3 class="text-lg font-semibold text-gray-900 mb-4">💡 빠른 질문</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <% @quick_responses.each do |key, response| %>
+          <%= button_to quick_response_demo_index_path, 
+                       params: { key: key }, 
+                       method: :post,
+                       remote: true,
+                       class: "btn-secondary text-left p-4 h-auto",
+                       data: { controller: "chat", action: "click->chat#quickResponse" } do %>
+            <div class="font-medium text-teal-700"><%= response[:title] %></div>
+            <div class="text-sm text-gray-500 mt-1"><%= response[:content] %></div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- 채팅 메시지 영역 -->
+    <div class="h-96 overflow-y-auto p-6 space-y-4" id="chat-container" 
+         data-controller="chat" data-chat-session-id="<%= @session_id %>">
+      
+      <!-- 환영 메시지 -->
+      <div class="flex items-start space-x-3">
+        <div class="flex-shrink-0">
+          <div class="w-8 h-8 bg-gradient-to-r from-teal-400 to-teal-500 rounded-full flex items-center justify-center">
+            <span class="text-white text-sm font-bold">AI</span>
+          </div>
+        </div>
+        <div class="chat-bubble-ai">
+          <p>안녕하세요! ClearBeauty AI입니다. 🌟</p>
+          <p class="mt-2">미용의료에 대한 궁금한 점이 있으시면 언제든 물어보세요. 투명하고 정직한 정보를 제공해드릴게요!</p>
+          <div class="text-xs text-gray-500 mt-2">
+            <%= Time.current.strftime("%H:%M") %>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 기존 메시지들 -->
+      <div id="messages">
+        <% @messages.each do |message| %>
+          <%= render 'demo/message', message: message %>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- 메시지 입력 폼 -->
+    <div class="border-t bg-gray-50 p-4">
+      <div id="message_form">
+        <%= render 'demo/message_form' %>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 주의사항 -->
+  <div class="mt-8 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+    <div class="flex items-start space-x-3">
+      <div class="flex-shrink-0">
+        <span class="text-yellow-600 text-xl">⚠️</span>
+      </div>
+      <div class="text-sm text-yellow-800">
+        <h4 class="font-semibold mb-2">주의사항</h4>
+        <ul class="space-y-1 text-yellow-700">
+          <li>• 이 서비스는 정보 제공 목적으로만 사용되며, 의료 진단이나 처방을 대체하지 않습니다.</li>
+          <li>• 실제 시술을 받기 전에는 반드시 전문의와 상담하시기 바랍니다.</li>
+          <li>• 개인의 상황에 따라 적합한 치료법이 다를 수 있습니다.</li>
+          <li>• 데모 버전은 5회까지만 이용 가능합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 정식 서비스 안내 -->
+  <div class="mt-8 bg-gradient-to-r from-teal-500 to-teal-600 rounded-xl p-6 text-white text-center">
+    <h3 class="text-xl font-bold mb-2">더 많은 상담이 필요하신가요?</h3>
+    <p class="text-teal-100 mb-4">
+      정식 서비스에서는 무제한 상담과 더 자세한 정보를 제공합니다
+    </p>
+    <button onclick="document.getElementById('early-access').scrollIntoView({behavior: 'smooth'}); window.location.href = '/#early-access';" 
+            class="bg-white text-teal-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors">
+      사전예약 하러가기 →
+    </button>
+  </div>
+</div>
+
+<!-- Turbo Stream 템플릿 -->
+<%= turbo_stream_from "chat_#{@session_id}" %>
